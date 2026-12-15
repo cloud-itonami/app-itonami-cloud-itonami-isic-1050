@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1050
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dairyprocessingcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1050")
+  (:iri-base "https://itonami.cloud/ns/dairy-processing-coordination#")
+
+  (class :dairy-processing-coordination/MilkBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:dairy-processing-coordination/DomainGovernedArtifact])
+    (:primary-key :dairy-processing-coordination/batchId)
+    (:required [:dairy-processing-coordination/batchId :dairy-processing-coordination/intakeTimestamp :dairy-processing-coordination/sourceFarmId :dairy-processing-coordination/volumeLiters :dairy-processing-coordination/somaticCellCount :dairy-processing-coordination/totalBacterialCount :dairy-processing-coordination/pathogenScreenPassed])
+    (:invariant "A MilkBatch must have pathogenScreenPassed=true and qualityGrade in {A, B} before being linked to a PasteurizationRun.")
+    (:meaning "Entry point for raw milk receiving and quality verification"))
+
+  (class :dairy-processing-coordination/PasteurizationRun
+    (:extends [:kotoba/Resource])
+    (:implements [:dairy-processing-coordination/DomainGovernedArtifact])
+    (:primary-key :dairy-processing-coordination/runId)
+    (:required [:dairy-processing-coordination/runId :dairy-processing-coordination/startedAt :dairy-processing-coordination/completedAt :dairy-processing-coordination/targetTemperatureCelsius :dairy-processing-coordination/actualPeakTemperatureCelsius :dairy-processing-coordination/holdTimeSeconds :dairy-processing-coordination/compliant :dairy-processing-coordination/batchId])
+    (:invariant "A PasteurizationRun is compliant only if actualPeakTemperatureCelsius >= targetTemperatureCelsius AND holdTimeSeconds >= minimum required ho")
+    (:meaning "Independent compliance layer enforcing pasteurization temperature and hold-time requirements"))
+
+  (class :dairy-processing-coordination/CoolingCycle
+    (:extends [:kotoba/Resource])
+    (:implements [:dairy-processing-coordination/DomainGovernedArtifact])
+    (:primary-key :dairy-processing-coordination/cycleId)
+    (:required [:dairy-processing-coordination/cycleId :dairy-processing-coordination/startedAt :dairy-processing-coordination/completedAt :dairy-processing-coordination/inletTemperatureCelsius :dairy-processing-coordination/outletTemperatureCelsius :dairy-processing-coordination/coldChainValidated :dairy-processing-coordination/runId])
+    (:invariant "A CoolingCycle is coldChainValidated=true only if outletTemperatureCelsius <= 4.0 Celsius.")
+    (:meaning "Ensures cooling and transit maintain required temperature ranges"))
+
+  (class :dairy-processing-coordination/FinishedProductLot
+    (:extends [:kotoba/Resource])
+    (:implements [:dairy-processing-coordination/DomainGovernedArtifact])
+    (:primary-key :dairy-processing-coordination/lotId)
+    (:required [:dairy-processing-coordination/lotId :dairy-processing-coordination/productType :dairy-processing-coordination/productionDate :dairy-processing-coordination/expiryDate :dairy-processing-coordination/totalWeightKg :dairy-processing-coordination/storageTemperatureCelsius :dairy-processing-coordination/releasedForShipment :dairy-processing-coordination/cycleId :dairy-processing-coordination/concernId])
+    (:invariant "A FinishedProductLot cannot have releasedForShipment=true unless all linked CoolingCycles have coldChainValidated=true.")
+    (:meaning "Tracks finished product lots and their release status"))
+
+  (class :dairy-processing-coordination/FoodSafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:dairy-processing-coordination/DomainGovernedArtifact])
+    (:primary-key :dairy-processing-coordination/concernId)
+    (:required [:dairy-processing-coordination/concernId :dairy-processing-coordination/raisedAt :dairy-processing-coordination/severity :dairy-processing-coordination/description :dairy-processing-coordination/resolvedAt :dairy-processing-coordination/resolvedByOperatorId])
+    (:invariant "A FoodSafetyConcern with severity in {High, Critical} must be resolved by a licensed operator (resolvedByOperatorId is non-null) before the")
+    (:meaning "Manages food safety concern lifecycle from escalation to resolution"))
+
+  (class :dairy-processing-coordination/ShipmentManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:dairy-processing-coordination/DomainGovernedArtifact])
+    (:primary-key :dairy-processing-coordination/manifestId)
+    (:required [:dairy-processing-coordination/manifestId :dairy-processing-coordination/destinationId :dairy-processing-coordination/dispatchedAt :dairy-processing-coordination/estimatedArrival :dairy-processing-coordination/carrierId :dairy-processing-coordination/coldChainMaintained :dairy-processing-coordination/lotId])
+    (:invariant "A ShipmentManifest must reference at least one FinishedProductLot and must have coldChainMaintained=true at delivery.")
+    (:meaning "Coordinates shipment dispatch and cold-chain maintenance during transit"))
+
+  (relation :dairy-processing-coordination/batchProcessedByRun
+    (:from :dairy-processing-coordination/MilkBatch)
+    (:to :dairy-processing-coordination/PasteurizationRun)
+    (:foreign-key :dairy-processing-coordination/batchId))
+
+  (relation :dairy-processing-coordination/runFollowedByCycle
+    (:from :dairy-processing-coordination/PasteurizationRun)
+    (:to :dairy-processing-coordination/CoolingCycle)
+    (:foreign-key :dairy-processing-coordination/runId))
+
+  (relation :dairy-processing-coordination/cycleProducesLot
+    (:from :dairy-processing-coordination/CoolingCycle)
+    (:to :dairy-processing-coordination/FinishedProductLot)
+    (:foreign-key :dairy-processing-coordination/cycleId))
+
+  (relation :dairy-processing-coordination/lotShippedViaManifest
+    (:from :dairy-processing-coordination/FinishedProductLot)
+    (:to :dairy-processing-coordination/ShipmentManifest)
+    (:foreign-key :dairy-processing-coordination/lotId))
+
+  (relation :dairy-processing-coordination/concernRaisedOnLot
+    (:from :dairy-processing-coordination/FoodSafetyConcern)
+    (:to :dairy-processing-coordination/FinishedProductLot)
+    (:foreign-key :dairy-processing-coordination/concernId))
+
+  (action :dairy-processing-coordination/verify-milk-batch-quality
+    (:target :dairy-processing-coordination/MilkBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs quality verification checks (SCC, TBC, pathogen screening) on a raw milk batch and assigns a quality grade."))
+
+  (action :dairy-processing-coordination/initiate-pasteurization-run
+    (:target :dairy-processing-coordination/PasteurizationRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new pasteurization run record and begins monitoring temperature and hold-time parameters."))
+
+  (action :dairy-processing-coordination/validate-cold-chain
+    (:target :dairy-processing-coordination/CoolingCycle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks cooling cycle outlet temperature against cold-chain requirements and marks validation status."))
+
+  (action :dairy-processing-coordination/release-lot-for-shipment
+    (:target :dairy-processing-coordination/FinishedProductLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a finished product lot as released for shipment after all quality and safety checks are complete."))
+
+  (action :dairy-processing-coordination/escalate-food-safety-concern
+    (:target :dairy-processing-coordination/FoodSafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new food safety concern record and assigns severity based on Governor-enforced thresholds."))
+
+  (action :dairy-processing-coordination/dispatch-shipment-manifest
+    (:target :dairy-processing-coordination/ShipmentManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches a shipment manifest to the designated carrier and records dispatch timestamp."))
+
+)
