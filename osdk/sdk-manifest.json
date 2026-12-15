@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-105-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic1050",
+  "ontologySha256": "8770cc7b4fb507e2361dc6c84488bf86278748037d45b758125c27a67528f385",
+  "ontologyMetadataSha256": "3ccca426f9a6ed30374cf01a6202494e0fe66a0795a5b42a102d1a762906ad91",
+  "sdkTreeSha256": "f762a292f30ebecb19c5db03621e52a4cc67ec63bb0a82fda34064e0b5795ce9",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6cd990e0d2c2e528c4bf103b8a989a6bbf3c1dde6521530a035a5c5fdaaa7b34"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "70e959a67a6fc725b67f0c4e92c7ba44baca49375a7d76a058f233b612d64b48"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a300b92bd85b35e055f750740e4848464d5201bd8e29cba1414c994db96ef760"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchShipmentManifest.ts",
+      "sha256": "ebbce16ef34e806c5afeac9a1369335a491ff318b39c83c0164681c6c9e8ea48"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateFoodSafetyConcern.ts",
+      "sha256": "6b7abac324c0bc5fb891ad5e7c73cfbeeeb6d10ffc7d104d271dae12ca43dea0"
+    },
+    {
+      "path": "sdk/ontology/actions/initiatePasteurizationRun.ts",
+      "sha256": "a1b5e3ef37a8f896439e2d95533557b8d0864162dc8f0f957bdb85f9f226fb7d"
+    },
+    {
+      "path": "sdk/ontology/actions/releaseLotForShipment.ts",
+      "sha256": "da5cc628120312cd6a5180e43e8d4cad34c77eb805c3105a4d2bd47759aa7dc9"
+    },
+    {
+      "path": "sdk/ontology/actions/validateColdChain.ts",
+      "sha256": "1e879e0abafdaa28858294675eea52f65f957572e53e6baa79dd2976dccb9c95"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyMilkBatchQuality.ts",
+      "sha256": "bf6aa38bc19ac17fac4ff0eefad90316932ae18278f9619972fed54183ad8f63"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b036a6f578efee74294b66a393aed856343c89d298a8f37045e17517bd0cc2a6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c0bbd762e2cfcb91181cc04a85289acdb24261b38632e76af595b25e2f5a2466"
+    },
+    {
+      "path": "sdk/ontology/objects/CoolingCycle.ts",
+      "sha256": "00ca99bfd44f0e5c6faeef516c474f997b4d9ff2c03285b6c56f572f1a1a98be"
+    },
+    {
+      "path": "sdk/ontology/objects/FinishedProductLot.ts",
+      "sha256": "f7760be44605e592832f19b685855252098e0980224622f426ccfff39cd6e608"
+    },
+    {
+      "path": "sdk/ontology/objects/FoodSafetyConcern.ts",
+      "sha256": "cd9d671b6d12f7a4767122aac52cfa3f14a08a220796bced2eed2dca20c250d5"
+    },
+    {
+      "path": "sdk/ontology/objects/MilkBatch.ts",
+      "sha256": "e9bf96fa61a502cd82f35b66ab6cbfb03ff8615cbe33b84e6fe316f71cb84023"
+    },
+    {
+      "path": "sdk/ontology/objects/PasteurizationRun.ts",
+      "sha256": "d21c5726b5e32dde5d548cc9d3ec87d235a7ef10dee00f0f89103e7abb016be7"
+    },
+    {
+      "path": "sdk/ontology/objects/ShipmentManifest.ts",
+      "sha256": "50f3c885b56fe5ef4ba8ad1c47f3024b30f229e63ce511656b142cb53648566b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
