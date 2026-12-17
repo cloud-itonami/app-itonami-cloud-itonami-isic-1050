@@ -8,11 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace releaseLotForShipment {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    concernId: {
-      displayName: 'ConcernId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -23,10 +29,10 @@ export namespace releaseLotForShipment {
       nullable: false;
       type: 'timestamp';
     };
-    cycleId: {
-      displayName: 'CycleId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -41,53 +47,41 @@ export namespace releaseLotForShipment {
       nullable: false;
       type: 'string';
     };
-    expiryDate: {
-      displayName: 'ExpiryDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lotId: {
-      displayName: 'LotId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    productionDate: {
-      displayName: 'ProductionDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    productType: {
-      displayName: 'ProductType';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    releasedForShipment: {
-      displayName: 'ReleasedForShipment';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    storageTemperatureCelsius: {
-      displayName: 'StorageTemperatureCelsius';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    totalWeightKg: {
-      displayName: 'TotalWeightKg';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,34 +98,32 @@ export namespace releaseLotForShipment {
   };
 
   /**
-   * Marks a finished product lot as released for shipment after all quality and safety checks are complete.
+   * Record a verified crosswalk edge from ISIC-1050.
    */
   export interface Params {
-    readonly concernId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cycleId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiryDate: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lotId: ActionParam.PrimitiveType<'string'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly productionDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly productType: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly releasedForShipment?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly storageTemperatureCelsius?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly totalWeightKg?: ActionParam.PrimitiveType<'double'> | null;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +133,70 @@ export namespace releaseLotForShipment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a finished product lot as released for shipment after all quality and safety checks are complete.
+     * Record a verified crosswalk edge from ISIC-1050.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: releaseLotForShipment.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<releaseLotForShipment.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks a finished product lot as released for shipment after all quality and safety checks are complete.
+ * Record a verified crosswalk edge from ISIC-1050.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [concernId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [cycleId]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} expiryDate
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} lotId
- * @param {ActionParam.PrimitiveType<"timestamp">} productionDate
- * @param {ActionParam.PrimitiveType<"string">} productType
- * @param {ActionParam.PrimitiveType<"boolean">} [releasedForShipment]
- * @param {ActionParam.PrimitiveType<"double">} [storageTemperatureCelsius]
- * @param {ActionParam.PrimitiveType<"double">} [totalWeightKg]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface releaseLotForShipment extends ActionDefinition<releaseLotForShipment.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'releaseLotForShipment';
-    description: 'Marks a finished product lot as released for shipment after all quality and safety checks are complete.';
-    displayName: 'Release Lot for Shipment';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-1050.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      FinishedProductLot: {
+      Isic1050CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: releaseLotForShipment.ParamsDefinition;
-    rid: 'ri.action.release-lot-for-shipment';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'release-lot-for-shipment';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: releaseLotForShipment.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'releaseLotForShipment';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'release-lot-for-shipment';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const releaseLotForShipment: releaseLotForShipment = {
-  apiName: 'releaseLotForShipment',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'release-lot-for-shipment',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

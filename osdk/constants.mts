@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1050" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-105-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.dairyprocessingcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1050" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1050" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Dairy Processing Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for autonomous, compliant coordination of dairy processing operations from raw milk intake through pasteurization, cooling, and finished product logistics under ISIC Rev. 5 1050." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/dairy-processing-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1050 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1050: cloud-itonami-isic-1050: Dairy Processing Coordination Actor" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1050ToRepositoryAnchor",
+    "fromObject": "Isic1050SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1050ToCanonicalParent",
+    "fromObject": "Isic1050SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1050-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "MilkBatch": "batchId",
-  "PasteurizationRun": "runId",
-  "CoolingCycle": "cycleId",
-  "FinishedProductLot": "lotId",
-  "FoodSafetyConcern": "concernId",
-  "ShipmentManifest": "manifestId"
+  "Isic1050SchemeEntry": "schemeEntryId",
+  "Isic1050ConceptNode": "conceptNodeId",
+  "Isic1050CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1050Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "verify-milk-batch-quality": {
-    "objectType": "MilkBatch",
-    "primaryKey": "batchId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1050SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "initiate-pasteurization-run": {
-    "objectType": "PasteurizationRun",
-    "primaryKey": "runId"
+  "register-concept-node": {
+    "objectType": "Isic1050ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "validate-cold-chain": {
-    "objectType": "CoolingCycle",
-    "primaryKey": "cycleId"
-  },
-  "release-lot-for-shipment": {
-    "objectType": "FinishedProductLot",
-    "primaryKey": "lotId"
-  },
-  "escalate-food-safety-concern": {
-    "objectType": "FoodSafetyConcern",
-    "primaryKey": "concernId"
-  },
-  "dispatch-shipment-manifest": {
-    "objectType": "ShipmentManifest",
-    "primaryKey": "manifestId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1050CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
