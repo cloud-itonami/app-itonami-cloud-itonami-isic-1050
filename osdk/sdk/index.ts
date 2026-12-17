@@ -1,23 +1,16 @@
-export {
-  dispatchShipmentManifest,
-  escalateFoodSafetyConcern,
-  initiatePasteurizationRun,
-  releaseLotForShipment,
-  validateColdChain,
-  verifyMilkBatchQuality,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CoolingCycle,
-  FinishedProductLot,
-  FoodSafetyConcern,
-  MilkBatch,
-  PasteurizationRun,
-  ShipmentManifest,
+  RepositoryAnchor,
+  Isic1050ConceptNode,
+  Isic1050CrosswalkEdge,
+  Isic1050Receipt,
+  Isic1050SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

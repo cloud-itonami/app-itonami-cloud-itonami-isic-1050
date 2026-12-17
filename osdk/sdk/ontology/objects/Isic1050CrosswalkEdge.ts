@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PasteurizationRun } from './PasteurizationRun.js';
-import type { FinishedProductLot } from './FinishedProductLot.js';
+import type { Isic1050ConceptNode } from './Isic1050ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CoolingCycle {
+export namespace Isic1050CrosswalkEdge {
   export type PropertyKeys =
-    | 'coldChainValidated'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'cycleId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inletTemperatureCelsius'
-    | 'outletTemperatureCelsius'
-    | 'runId'
-    | 'startedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly precedingRun: $SingleLinkAccessor<PasteurizationRun>;
-    readonly producedLots: FinishedProductLot.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1050ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ColdChainValidated'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coldChainValidated: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,9 +58,9 @@ export namespace CoolingCycle {
     /**
      *   property status: active
      *
-     *   display name: 'CycleId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly cycleId: $PropType['string'];
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace CoolingCycle {
     /**
      *   property status: active
      *
-     *   display name: 'InletTemperatureCelsius'
+     *   display name: 'MappingRelation'
      */
-    readonly inletTemperatureCelsius: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutletTemperatureCelsius'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outletTemperatureCelsius: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CoolingCycle {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CoolingCycle, CoolingCycle.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1050CrosswalkEdge, Isic1050CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoolingCycle.Props = keyof CoolingCycle.Props,
-  > = $Osdk.Instance<CoolingCycle, OPTIONS, K>;
+    K extends keyof Isic1050CrosswalkEdge.Props = keyof Isic1050CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1050CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoolingCycle.Props = keyof CoolingCycle.Props,
+    K extends keyof Isic1050CrosswalkEdge.Props = keyof Isic1050CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CoolingCycle extends $ObjectTypeDefinition {
+export interface Isic1050CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CoolingCycle';
-  primaryKeyApiName: 'cycleId';
+  apiName: 'Isic1050CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CoolingCycle.ObjectSet;
-    props: CoolingCycle.Props;
-    linksType: CoolingCycle.Links;
-    strictProps: CoolingCycle.StrictProps;
-    requiredProps: 'cycleId';
-    apiName: 'CoolingCycle';
-    description: 'A cooling phase following pasteurization, tracking cold-chain validation from high temperature down to storage temperature.';
-    displayName: 'Cooling Cycle';
+    objectSet: Isic1050CrosswalkEdge.ObjectSet;
+    props: Isic1050CrosswalkEdge.Props;
+    linksType: Isic1050CrosswalkEdge.Links;
+    strictProps: Isic1050CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1050CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1050 concepts to external registries.';
+    displayName: 'ISIC-1050 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface CoolingCycle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      precedingRun: $ObjectMetadata.Link<PasteurizationRun, false>;
-      producedLots: $ObjectMetadata.Link<FinishedProductLot, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic1050ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cycleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ColdChainValidated'
+       *   display name: 'CanonicalTargetId'
        */
-      coldChainValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +193,9 @@ export interface CoolingCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CycleId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      cycleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface CoolingCycle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InletTemperatureCelsius'
+       *   display name: 'MappingRelation'
        */
-      inletTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutletTemperatureCelsius'
+       *   display name: 'OntologyVerificationState'
        */
-      outletTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetConceptCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CoolingCycle extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CoolingCycle';
+    rid: 'ri.Isic1050CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'cycleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CoolingCycle = {
+export const Isic1050CrosswalkEdge = {
   type: 'object',
-  apiName: 'CoolingCycle',
+  apiName: 'Isic1050CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cycleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CoolingCycle',
+    rid: 'ri.Isic1050CrosswalkEdge',
   },
-} satisfies CoolingCycle & { internalDoNotUseMetadata: { rid: string } } as CoolingCycle;
+} satisfies Isic1050CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1050CrosswalkEdge;

@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoolingCycle } from './CoolingCycle.js';
-import type { ShipmentManifest } from './ShipmentManifest.js';
-import type { FoodSafetyConcern } from './FoodSafetyConcern.js';
+import type { Isic1050SchemeEntry } from './Isic1050SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,49 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FinishedProductLot {
+export namespace Isic1050Receipt {
   export type PropertyKeys =
-    | 'concernId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cycleId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expiryDate'
     | 'governanceStatus'
-    | 'lotId'
-    | 'productionDate'
-    | 'productType'
-    | 'releasedForShipment'
-    | 'storageTemperatureCelsius'
-    | 'totalWeightKg'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly originatingLot: $SingleLinkAccessor<FoodSafetyConcern>;
-    readonly shipmentManifests: ShipmentManifest.ObjectSet;
-    readonly sourceCycle: $SingleLinkAccessor<CoolingCycle>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1050SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly concernId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CycleId'
-     */
-    readonly cycleId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,51 +64,45 @@ export namespace FinishedProductLot {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryDate'
-     */
-    readonly expiryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lotId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductionDate'
+     *   display name: 'ReceiptId'
      */
-    readonly productionDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProductType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleasedForShipment'
+     *   display name: 'RootCid'
      */
-    readonly releasedForShipment: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StorageTemperatureCelsius'
+     *   display name: 'SchemeEntryId'
      */
-    readonly storageTemperatureCelsius: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeightKg'
+     *   display name: 'StorageBackend'
      */
-    readonly totalWeightKg: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,38 +115,44 @@ export namespace FinishedProductLot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FinishedProductLot, FinishedProductLot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1050Receipt, Isic1050Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishedProductLot.Props = keyof FinishedProductLot.Props,
-  > = $Osdk.Instance<FinishedProductLot, OPTIONS, K>;
+    K extends keyof Isic1050Receipt.Props = keyof Isic1050Receipt.Props,
+  > = $Osdk.Instance<Isic1050Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishedProductLot.Props = keyof FinishedProductLot.Props,
+    K extends keyof Isic1050Receipt.Props = keyof Isic1050Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FinishedProductLot extends $ObjectTypeDefinition {
+export interface Isic1050Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FinishedProductLot';
-  primaryKeyApiName: 'lotId';
+  apiName: 'Isic1050Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FinishedProductLot.ObjectSet;
-    props: FinishedProductLot.Props;
-    linksType: FinishedProductLot.Links;
-    strictProps: FinishedProductLot.StrictProps;
-    requiredProps: 'lotId';
-    apiName: 'FinishedProductLot';
-    description: 'A completed lot of dairy product ready for staging and shipment, linked to its originating milk batches and processing runs.';
-    displayName: 'Finished Product Lot';
+    objectSet: Isic1050Receipt.ObjectSet;
+    props: Isic1050Receipt.Props;
+    linksType: Isic1050Receipt.Links;
+    strictProps: Isic1050Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1050Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1050.';
+    displayName: 'ISIC-1050 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -171,38 +160,30 @@ export interface FinishedProductLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingLot: $ObjectMetadata.Link<FoodSafetyConcern, false>;
-      shipmentManifests: $ObjectMetadata.Link<ShipmentManifest, true>;
-      sourceCycle: $ObjectMetadata.Link<CoolingCycle, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1050SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lotId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'CanonicalTargetId'
        */
-      concernId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CycleId'
-       */
-      cycleId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,51 +199,45 @@ export interface FinishedProductLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryDate'
-       */
-      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotId'
+       *   display name: 'OntologyVerificationState'
        */
-      lotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductionDate'
+       *   display name: 'ReceiptId'
        */
-      productionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductType'
+       *   display name: 'RepositoryAnchorId'
        */
-      productType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleasedForShipment'
+       *   display name: 'RootCid'
        */
-      releasedForShipment: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorageTemperatureCelsius'
+       *   display name: 'SchemeEntryId'
        */
-      storageTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeightKg'
+       *   display name: 'StorageBackend'
        */
-      totalWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -275,22 +250,28 @@ export interface FinishedProductLot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FinishedProductLot';
+    rid: 'ri.Isic1050Receipt';
     status: 'ACTIVE';
-    titleProperty: 'lotId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FinishedProductLot = {
+export const Isic1050Receipt = {
   type: 'object',
-  apiName: 'FinishedProductLot',
+  apiName: 'Isic1050Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lotId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FinishedProductLot',
+    rid: 'ri.Isic1050Receipt',
   },
-} satisfies FinishedProductLot & { internalDoNotUseMetadata: { rid: string } } as FinishedProductLot;
+} satisfies Isic1050Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1050Receipt;

@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MilkBatch } from './MilkBatch.js';
-import type { CoolingCycle } from './CoolingCycle.js';
+import type { Isic1050SchemeEntry } from './Isic1050SchemeEntry.js';
+import type { Isic1050CrosswalkEdge } from './Isic1050CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PasteurizationRun {
+export namespace Isic1050ConceptNode {
   export type PropertyKeys =
-    | 'actualPeakTemperatureCelsius'
-    | 'batchId'
-    | 'completedAt'
-    | 'compliant'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'holdTimeSeconds'
-    | 'runId'
-    | 'startedAt'
-    | 'targetTemperatureCelsius'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceBatches: $SingleLinkAccessor<MilkBatch>;
-    readonly subsequentCycles: CoolingCycle.ObjectSet;
+    readonly crosswalkEdges: Isic1050CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1050SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualPeakTemperatureCelsius'
+     *   display name: 'CanonicalLabel'
      */
-    readonly actualPeakTemperatureCelsius: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ClassificationCode'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Compliant'
+     *   display name: 'ConceptNodeId'
      */
-    readonly compliant: $PropType['boolean'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -90,27 +91,33 @@ export namespace PasteurizationRun {
     /**
      *   property status: active
      *
-     *   display name: 'HoldTimeSeconds'
+     *   display name: 'HierarchyDepth'
      */
-    readonly holdTimeSeconds: $PropType['integer'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetTemperatureCelsius'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetTemperatureCelsius: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace PasteurizationRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PasteurizationRun, PasteurizationRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1050ConceptNode, Isic1050ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PasteurizationRun.Props = keyof PasteurizationRun.Props,
-  > = $Osdk.Instance<PasteurizationRun, OPTIONS, K>;
+    K extends keyof Isic1050ConceptNode.Props = keyof Isic1050ConceptNode.Props,
+  > = $Osdk.Instance<Isic1050ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PasteurizationRun.Props = keyof PasteurizationRun.Props,
+    K extends keyof Isic1050ConceptNode.Props = keyof Isic1050ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PasteurizationRun extends $ObjectTypeDefinition {
+export interface Isic1050ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PasteurizationRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isic1050ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PasteurizationRun.ObjectSet;
-    props: PasteurizationRun.Props;
-    linksType: PasteurizationRun.Links;
-    strictProps: PasteurizationRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'PasteurizationRun';
-    description: 'A monitored pasteurization cycle applied to one or more milk batches, tracking temperature and hold-time compliance.';
-    displayName: 'Pasteurization Run';
+    objectSet: Isic1050ConceptNode.ObjectSet;
+    props: Isic1050ConceptNode.Props;
+    linksType: Isic1050ConceptNode.Links;
+    strictProps: Isic1050ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1050ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1050 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +169,43 @@ export interface PasteurizationRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceBatches: $ObjectMetadata.Link<MilkBatch, false>;
-      subsequentCycles: $ObjectMetadata.Link<CoolingCycle, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1050CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1050SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualPeakTemperatureCelsius'
+       *   display name: 'CanonicalLabel'
        */
-      actualPeakTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ClassificationCode'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Compliant'
+       *   display name: 'ConceptNodeId'
        */
-      compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,27 +233,33 @@ export interface PasteurizationRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HoldTimeSeconds'
+       *   display name: 'HierarchyDepth'
        */
-      holdTimeSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'OntologyVerificationState'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'ParentConceptCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetTemperatureCelsius'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface PasteurizationRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PasteurizationRun';
+    rid: 'ri.Isic1050ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PasteurizationRun = {
+export const Isic1050ConceptNode = {
   type: 'object',
-  apiName: 'PasteurizationRun',
+  apiName: 'Isic1050ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PasteurizationRun',
+    rid: 'ri.Isic1050ConceptNode',
   },
-} satisfies PasteurizationRun & { internalDoNotUseMetadata: { rid: string } } as PasteurizationRun;
+} satisfies Isic1050ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1050ConceptNode;
